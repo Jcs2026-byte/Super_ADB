@@ -8,7 +8,7 @@
 PySide6==6.11.1
 Pillow==12.3.0
 segno==1.6.6
-zeroconf==0.150.0
+zeroconf==0.154.0
 ifaddr==0.2.0
 # 自研 ADB 协议直连/配对硬依赖：RSA 签名与密钥生成、x509 证书、HKDF/AESGCM 配对
 # 缺失时无线自研连接报 ModuleNotFoundError: No module named 'cryptography'

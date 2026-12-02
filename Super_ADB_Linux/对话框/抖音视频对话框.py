@@ -70,7 +70,7 @@ class 抖音视频对话框(对话框基类):
         self._状态标签.setSizePolicy(QSizePolicy.Policy.Expanding,
                                      QSizePolicy.Policy.Fixed)
         self._登录按钮 = QPushButton('🌐 网页登录')
-        self._登录按钮.setToolTip('内嵌浏览器打开抖音登录页，登录后自动提取 Cookie')
+        self._登录按钮.setToolTip('调用系统浏览器打开抖音登录页，登录后自动提取 Cookie')
         bar.addWidget(self._状态标签, 1)
         bar.addWidget(self._登录按钮)
         root.addLayout(bar)

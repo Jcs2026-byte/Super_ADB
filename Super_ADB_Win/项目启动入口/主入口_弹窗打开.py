@@ -523,10 +523,13 @@ class 弹窗打开Mixin:
         dlg = self._douyin_window
         if dlg is not None:
             try:
-                if dlg.isVisible():
-                    dlg.raise_()
-                    dlg.activateWindow()
-                    return
+                # 关闭弹窗默认 hide 不销毁，旧对象仍在引用；隐藏时复用同一窗口 show，
+                # 不要重复新建，否则残留隐藏窗口与新窗口争抢焦点，表现为要点两次才前置。
+                if not dlg.isVisible():
+                    dlg.show()
+                dlg.raise_()
+                dlg.activateWindow()
+                return
             except RuntimeError:
                 self._douyin_window = None
                 dlg = None

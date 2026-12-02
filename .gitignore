@@ -131,3 +131,13 @@ ui/历史ui/
 **/配置/Super_ADB配置.json
 
 _tmp_linux_analyze/
+
+# ===== 抖音登录态 / 会话（含 Cookie 与 token，绝不能入库）=====
+**/配置/douyin_cookie.txt
+**/配置/douyin_storage_state.json
+**/配置/抖音解析配置.json
+
+# ===== 编辑器 / 同步备份临时文件 =====
+*.bak
+*.bak_*
+*.presync

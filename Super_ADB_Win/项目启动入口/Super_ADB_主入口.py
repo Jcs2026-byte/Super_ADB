@@ -431,6 +431,7 @@ class 主窗口(QWidget, Ui_MainWindow, 弹窗打开Mixin, 设备管理Mixin, �
         self._about_dialog = None
         self._env_config_dialog = None  # 环境配置弹窗（复用同一窗口实例）
         self._desk_cat = None  # 桌面宠物小猫
+        self._douyin_window = None  # 抖音解析器独立窗口（视频提取页 → 抖音视频）
         self._pending_select_serial = None  # 连接成功后自动选中并切到该设备
         # 无边框窗口交互状态（拖拽移动 / 边缘缩放）
         self._dragging = False
@@ -625,6 +626,8 @@ class 主窗口(QWidget, Ui_MainWindow, 弹窗打开Mixin, 设备管理Mixin, �
         self.ipScanBtn.clicked.connect(self.打开ip扫描)
         self.apifoxBtn.clicked.connect(self.打开apifox提取)
         self.btnAdbCmdDocs.clicked.connect(self.打开ADB命令集合)
+        # 视频提取页
+        self.douyinBtn.clicked.connect(self.打开抖音视频)
         # 输出
         self.btnClear.clicked.connect(self.output.clear)
         self.btnCopy.clicked.connect(self.复制输出)

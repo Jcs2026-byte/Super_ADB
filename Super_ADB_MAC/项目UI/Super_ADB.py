@@ -858,6 +858,38 @@ class Ui_MainWindow(object):
         self.verticalLayout_8.addWidget(self.toolsGroup_3)
 
         self.tabWidget.addTab(self.tab_2, "")
+        self.tab_4 = QWidget()
+        self.tab_4.setObjectName(u"tab_4")
+        self.verticalLayout_10 = QVBoxLayout(self.tab_4)
+        self.verticalLayout_10.setObjectName(u"verticalLayout_10")
+        self.videoGroup = QGroupBox(self.tab_4)
+        self.videoGroup.setObjectName(u"videoGroup")
+        self.gridLayout_9 = QGridLayout(self.videoGroup)
+        self.gridLayout_9.setObjectName(u"gridLayout_9")
+        self.videoScrollArea = QScrollArea(self.videoGroup)
+        self.videoScrollArea.setObjectName(u"videoScrollArea")
+        self.videoScrollArea.setFrameShape(QFrame.Shape.NoFrame)
+        self.videoScrollArea.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
+        self.videoScrollArea.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
+        self.videoScrollArea.setWidgetResizable(True)
+        self.videoScrollContent = QWidget()
+        self.videoScrollContent.setObjectName(u"videoScrollContent")
+        self.videoScrollContent.setGeometry(QRect(0, 0, 1102, 169))
+        self.gridLayout_10 = QGridLayout(self.videoScrollContent)
+        self.gridLayout_10.setObjectName(u"gridLayout_10")
+        self.douyinBtn = QPushButton(self.videoScrollContent)
+        self.douyinBtn.setObjectName(u"douyinBtn")
+
+        self.gridLayout_10.addWidget(self.douyinBtn, 0, 0, 1, 1)
+
+        self.videoScrollArea.setWidget(self.videoScrollContent)
+
+        self.gridLayout_9.addWidget(self.videoScrollArea, 0, 0, 1, 1)
+
+
+        self.verticalLayout_10.addWidget(self.videoGroup)
+
+        self.tabWidget.addTab(self.tab_4, "")
 
         self.verticalLayout_3.addWidget(self.tabWidget)
 
@@ -1051,6 +1083,12 @@ class Ui_MainWindow(object):
 #endif // QT_CONFIG(tooltip)
         self.urlCodecBtn.setText(QCoreApplication.translate("MainWindow", u"URL\u7f16\u89e3\u7801", None))
         self.tabWidget.setTabText(self.tabWidget.indexOf(self.tab_2), QCoreApplication.translate("MainWindow", u"\u4fbf\u6377\u5de5\u5177", None))
+        self.videoGroup.setTitle(QCoreApplication.translate("MainWindow", u"在线提取", None))
+#if QT_CONFIG(tooltip)
+        self.douyinBtn.setToolTip(QCoreApplication.translate("MainWindow", u"打开抖音无水印视频解析器，粘贴分享链接提取视频", None))
+#endif // QT_CONFIG(tooltip)
+        self.douyinBtn.setText(QCoreApplication.translate("MainWindow", u"抖音视频", None))
+        self.tabWidget.setTabText(self.tabWidget.indexOf(self.tab_4), QCoreApplication.translate("MainWindow", u"视频处理", None))
         self.tabWidget_2.setTabText(self.tabWidget_2.indexOf(self.tab_5), "")
     # retranslateUi
 

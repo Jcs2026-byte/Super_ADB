@@ -513,3 +513,29 @@ class 弹窗打开Mixin:
                 except Exception:
                     pass
         self.刷新设备()
+
+    # ------------------------------------------------------------------
+    # 视频提取页
+    # ------------------------------------------------------------------
+    def 打开抖音视频(self):
+        """打开抖音视频提取弹窗（项目自绘外壳，复用窗口，重复点击 raise）。"""
+        dlg = self._douyin_window
+        if dlg is not None:
+            try:
+                if dlg.isVisible():
+                    dlg.raise_()
+                    dlg.activateWindow()
+                    return
+            except RuntimeError:
+                self._douyin_window = None
+                dlg = None
+
+        from 对话框.抖音视频对话框 import 抖音视频对话框
+        dlg = 抖音视频对话框()
+        dlg.destroyed.connect(
+            lambda _obj=None, _self=self: setattr(_self, '_douyin_window', None))
+        self._弹窗首帧应用主题(dlg)
+        self._douyin_window = dlg
+        dlg.show()
+        dlg.raise_()
+        dlg.activateWindow()

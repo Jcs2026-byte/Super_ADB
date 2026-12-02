@@ -26,5 +26,12 @@ ifaddr>=0.2.0         # 网络接口枚举
 cryptography==50.0.0   # 无线配对 SPAKE2/TLS 链路（配对客户端顶层 import，缺失则扫码后一直转圈）
 pyusb>=1.2.1           # USB 直连（pyusb/libusb 后端，需系统安装 libusb-1.0）
 
+# === 抖音视频解析 ===
+requests>=2.34.2       # 解析器 HTTP 请求
+gmssl==3.2.2           # a_bogus 签名 SM3 国密哈希
+# 浏览器动作通道：复用系统 Edge/Chrome（channel/executable_path 启动），无需执行 playwright install
+# 下载 Chromium 内核；仅需 Python 封装与内置 driver 随包。
+playwright==1.65.2
+
 # === 打包工具（仅打包时需要）===
 pyinstaller==6.21.0

@@ -17,10 +17,26 @@ Super_ADB macOS 打包配置（唯一真相源）
 import os
 import sys
 import platform
+from PyInstaller.utils.hooks import collect_all
 
 # 项目根目录 = spec 文件所在目录的上一级
 _SPEC_DIR = os.path.dirname(os.path.abspath(SPEC))
 _PROJECT_ROOT = os.path.dirname(_SPEC_DIR)
+
+# Playwright：方案 B 复用对方系统浏览器（Edge/Chrome），不随包带 Chromium 内核，
+# 但 Python 封装与内置 driver（node / package）必须打进包内；未安装时降级为空。
+try:
+    _Vpw_bin, _Vpw_data, _Vpw_hidden = collect_all('playwright')
+except Exception:
+    _Vpw_bin, _Vpw_data, _Vpw_hidden = [], [], []
+_Vpw_driver_data = []
+try:
+    import playwright as _pw_pkg
+    _Vpw_driver_dir = os.path.join(os.path.dirname(_pw_pkg.__file__), 'driver')
+    if os.path.isdir(_Vpw_driver_dir):
+        _Vpw_driver_data = [(_Vpw_driver_dir, os.path.join('playwright', 'driver'))]
+except Exception:
+    _Vpw_driver_data = []
 
 # 入口脚本
 _ENTRY = os.path.join(_PROJECT_ROOT, '项目启动入口', 'Super_ADB_主入口.py')
@@ -118,12 +134,23 @@ try:
 except ImportError:
     pass
 
+# 抖音解析模块：目录内同级模块以裸名互导（运行时把该目录加入 sys.path），
+# 打包静态分析的 pathex 默认不含此子目录，裸名模块会被判 missing 而未入包，
+# 冻结后导入 qt_app 抛 ModuleNotFoundError，弹窗点击无反应。这里显式加入路径，
+# 并按裸名收集目录内全部 .py 为 hiddenimports。
+_抖音目录 = os.path.join(_PROJECT_ROOT, '工具', '抖音解析')
+_抖音模块 = []
+if os.path.isdir(_抖音目录):
+    for _f in os.listdir(_抖音目录):
+        if _f.endswith('.py') and _f != '__init__.py':
+            _抖音模块.append(_f[:-3])
+
 a = Analysis(
     [_ENTRY],
-    pathex=[_PROJECT_ROOT, os.path.join(_PROJECT_ROOT, '项目UI')],
-    binaries=_extra_binaries,
-    datas=_datas,
-    hiddenimports=_hiddenimports,
+    pathex=[_PROJECT_ROOT, os.path.join(_PROJECT_ROOT, '项目UI'), _抖音目录],
+    binaries=_extra_binaries + _Vpw_bin,
+    datas=_datas + _Vpw_data + _Vpw_driver_data,
+    hiddenimports=_hiddenimports + _Vpw_hidden + _抖音模块,
     hookspath=[os.path.join(_SPEC_DIR, 'hooks')],
     hooksconfig={},
     runtime_hooks=[

@@ -168,7 +168,7 @@ class 抖音视频对话框(对话框基类):
     def _设置默认保存目录(self, 旧默认目录: str):
         """下载默认目录指向 桌面/Super_ADB/视频处理/下载；用户手动选过的目录保留。"""
         桌面 = QStandardPaths.writableLocation(QStandardPaths.StandardLocation.DesktopLocation)
-        新目录 = os.path.join(桌面, 'Super_ADB', '视频处理', '下载')
+        新目录 = os.path.normpath(os.path.join(桌面, 'Super_ADB', '视频处理', '下载'))
         os.makedirs(新目录, exist_ok=True)
         dy = self._dy_win
         当前 = (dy.save_dir or '').strip()

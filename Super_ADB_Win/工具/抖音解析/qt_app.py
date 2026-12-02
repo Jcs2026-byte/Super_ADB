@@ -1083,7 +1083,7 @@ class MainWindow(QMainWindow):
         self.parser = DouyinVideoParser()
         self.config = load_config()
         self.parser.set_cookie(self.config.get("cookie"))
-        self.save_dir = self.config.get("save_dir", DEFAULT_SAVE_DIR)
+        self.save_dir = os.path.normpath(self.config.get("save_dir", DEFAULT_SAVE_DIR))
         self._cover_workers: list[CoverWorker] = []
         # 封面加载队列：限制并发，避免一次渲染数百条时爆发大量下载线程
         self._V封面队列: list = []          # (weakref[QLabel], url, w, h)
@@ -1314,7 +1314,7 @@ class MainWindow(QMainWindow):
 
         path_row = QHBoxLayout()
         self.save_path_input = QLineEdit()
-        self.save_path_input.setText(self.save_dir)
+        self.save_path_input.setText(os.path.normpath(self.save_dir))
         browse_btn = QPushButton("选择目录")
         save_btn = QPushButton("保存配置")
         path_row.addWidget(self.save_path_input)
@@ -3039,11 +3039,11 @@ class MainWindow(QMainWindow):
     def _on_browse_dir(self):
         path = QFileDialog.getExistingDirectory(self, "选择保存目录", self.save_dir)
         if path:
-            self.save_path_input.setText(path)
+            self.save_path_input.setText(os.path.normpath(path))
 
     def _on_save_config(self):
         cookie = self.cookie_editor.toPlainText().strip()
-        save_dir = self.save_path_input.text().strip() or DEFAULT_SAVE_DIR
+        save_dir = os.path.normpath(self.save_path_input.text().strip() or DEFAULT_SAVE_DIR)
         save_config(cookie, save_dir)
         self.parser.set_cookie(cookie)
         self.save_dir = save_dir
